@@ -1,6 +1,6 @@
 # server.py
 import logging
-from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi.middleware.cors import CORSMiddleware
 from typing import Dict, List, Set
 
 # Configure logging
@@ -8,6 +8,15 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 app = FastAPI(title="Robust Chat Server")
+
+# Add CORS middleware to allow connections from different origins (like Vercel)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Specific Vercel URL is better, but "*" ensures connectivity
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 class ConnectionManager:
     def __init__(self):
